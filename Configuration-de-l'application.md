@@ -1,4 +1,4 @@
-Pour ajouter des paramètres de configuration de l'application dépendant de l'environnement, j'utilise les profiles Maven et Properties Maven Plugin
+Pour ajouter des propriétés de configuration de l'application dépendant de l'environnement, j'utilise les profiles Maven et Properties Maven Plugin
 
 **Doc**: https://www.mojohaus.org/properties-maven-plugin
 
