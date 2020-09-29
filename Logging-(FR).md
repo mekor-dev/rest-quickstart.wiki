@@ -1,16 +1,19 @@
 # Introduction
 
-Le projet utilise SL4J avaec l'implémentation par défaut de Wildfly (log4J)
+Le projet utilise SL4J avec l'implémentation par défaut de Wildfly (log4J).   
+Je décris ici mes bonnes pratiques. Bien évidemment, ce sont les miennes, et ne sont pas forcément parfaites.
 
 # Configuration
 
-Le logger est configuré dans le fichier `/src/main/resources/lo4j.properties`. Il est également possible de le configurer dans le `standalone.xml` de Wildfly et d'ignorer ce fichier afin d'avoir une configuration propre a l'environnement.
+Le logger est configuré dans le fichier `/src/main/resources/lo4j.properties`.   
+Il est également possible de le configurer dans le `standalone.xml` de Wildfly et d'ignorer ce fichier afin d'avoir une configuration propre a l'environnement.
 
 # Utilisation
 ```java
 
 @Inject
 private Logger log;
+
 public void hello(){
    log.debug("Entering hello");
 }
@@ -35,8 +38,8 @@ public String printDocument(Document doc, Mode mode) {
 }
 
 ```
- - **INFO** : Utilisé lorsqu'un processus important, dont on désire avoir l'information en production, a lieu. ex : Lancement du serveur et affichage des paramètres de l'applications
- - **WARN** : Utilisé lorsqu'une erreur non critique ou gérée à lieu, qui ne bloque pas le processus. ex : Connection échouée pour mauvais mot de passe / Mauvais format de données entrantes d'un web-service.
+ - **INFO** : Utilisé lorsqu'un processus important, dont on désire avoir l'information en production, a lieu. **ex** : Lancement du serveur et affichage des paramètres de l'applications
+ - **WARN** : Utilisé lorsqu'une erreur non critique ou gérée à lieu, qui ne bloque pas le processus. **ex** : Connection échouée pour mauvais mot de passe / Mauvais format de données entrantes d'un web-service.
  - **ERROR** : Sera utilisé lorsqu'une erreur non prévue à lieu et empêche le déroulement de la suite du processus. Notamment les exceptions
  - **FATAL** : Sera utilisé lorsqu'une erreur stoppe totalement le fonctionnement de l'application (Très rare en web).
 
@@ -57,8 +60,8 @@ log.info("user {} is now logged", username); // GOOD
 ```
 
 ## Log avec un paramètre complexe (toString)
-Dans le cas ou l'on veut logger un objet complexe, il faut surcharger la méthode toString(), pour afficher, par exemple, l'objet en JSON et passer l'objet lui même en paramètre du logger (pas la méthode toString() !)
-Cela permet de n'exécuter la méthode toString() uniquement lorsque le mode debug est activé.
+Dans le cas ou l'on veut logger un objet complexe, il faut surcharger la méthode toString(), pour afficher, par exemple, l'objet en JSON et passer l'objet lui même en paramètre du logger (pas la méthode toString() !)   
+Cela permet de n'exécuter la méthode toString() que lorsque le mode debug est activé.
 ```java
 log.info("{}", user.toString()); // BAD - Le toString() sera executé même si le log level n'est pas activé
 log.info("{}", user); // GOOD - Le toString n'est executé qu'après vérification du log level
@@ -74,6 +77,7 @@ if (log.isDebugEnabled()) {
 
 ## Éviter les NPE
 Une NPE dans le paramètre d'un log arrêtera tout le processus. C'est clairement à éviter.
+
 ```java
 log.debug("user with name {} is connecting", user.getUsername()); // À éviter. sauf si on est sûr que user n'est pas null
 log.debug("user {} is connecting", user); // Mieux
