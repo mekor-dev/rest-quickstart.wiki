@@ -1,4 +1,4 @@
-#Authentification
+# Authentification
 ## JWT
 L'authentification sur l'API se fait à l'aide de JSON Web Tokens. Un service de l'API permettra d'échanger un couple username / password contre deux token :
  - **accessToken** : Permet d'accéder aux service requérant d'être authentifié.
