@@ -92,6 +92,7 @@ public @interface ControlAdmin {
 
 ```java
 //Annotation de la méthode à protéger
+@GET
 @ControlAdmin
 public void adminOnly(){
 }
@@ -124,6 +125,7 @@ public @interface ControlAccessNotification {
 
 ```java
 //Annotation de la méthode à protéger
+@GET
 @Path("/notifications/{id}")
 @ControlAccessNotification
 public Response put(@PathParam("id") Long id) {
@@ -143,6 +145,7 @@ public enum ControlParams {
 On peut alors indiquer que l'un de nos PathParam est également un ControlParam du type choisi grâce à l'annotation `@ControlParam`. Attention, seul les PathParam fonctionneront.
 
 ```java
+@GET
 @Path("/notifications/{id}")
 @ControlAccessNotification
 public Response put(@ControlParam(ControlParams.NOTIFICATION_ID) @PathParam("id") Long id) {
