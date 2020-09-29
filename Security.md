@@ -151,6 +151,7 @@ On peut alors indiquer que l'un de nos PathParam est également un ControlParam 
 public Response put(@ControlParam(ControlParams.NOTIFICATION_ID) @PathParam("id") Long id) {
 	//process
 }
+```
 
 On peut désormais récupérer notre ID de notification dans `APIControlFilter`
 
