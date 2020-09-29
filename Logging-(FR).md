@@ -29,7 +29,7 @@ public void hello(){
 }
 ```
 
-Evitez d'hériter le logger d'une classe à l'autre. Vous perdrez l'information de la classe associée au logger.
+Évitez d'hériter le logger d'une classe à l'autre. Vous perdrez l'information de la classe associée au logger.
 
 # Bonnes pratiques
 
