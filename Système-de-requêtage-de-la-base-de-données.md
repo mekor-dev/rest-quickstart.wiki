@@ -115,7 +115,7 @@ Les filtres custom suivants sont déjà implémentés pour la totalité des enti
 | **GREATER THAN EQUALS** | gte         | Vérifie si la clé est strictement supérieure à la valeur | `?filter=age=gte:18`              |
 | **NULL OR GREATER THAN EQUALS** | gte         | Vérifie si la clé est nulle ou strictement supérieure à la valeur | `?filter=age=nullOrGte:18`              |
 | **IN**                  | in          | Vérifie si la clé est égale à l'une des valeurs          | `?filter=firstname=in:paul,fred`  |
-| **NOT IN**              | nin         | Vérifie si la clé est égale à l'une des valeurs          | `?fitler=firstname=nin:paul,fred` |
+| **NOT IN**              | nin         | Vérifie si la clé n'est égale à aucune des valeurs          | `?fitler=firstname=nin:paul,fred` |
 | **BETWEEN**             | btw         | Vérifie si la clé est entre deux valeurs                 | `?filter=age=btw:10,18`           |
 | **NOT BETWEEN**         | nbtw        | Vérifie si la clé n'est pas entre deux valeurs           | `?fitler=age=nbtw:10,18`          |
 | **NULL**                | null        | Vérifie si la clé est nulle                              | `?filter=address=null`            |
