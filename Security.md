@@ -62,7 +62,7 @@ Un nouvel accessToken est également retourné dans chaque réponse de l'API en 
 ### Requête
 Le service suivant permet de récupérer un nouvel accessToken à partir du refreshToken :
 
-`http://host/api/users/refresh` (`AccessTokenAPI.refreshAccessToken())
+`http://host/api/users/refresh` (`AccessTokenAPI.refreshAccessToken()`)
 
 Il faudra, en body de la requête passer le refreshToken.
 
