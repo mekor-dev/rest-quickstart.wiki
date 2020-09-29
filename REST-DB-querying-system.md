@@ -76,7 +76,7 @@ The key can contains joins, separated by dots.
 **ex** : `orga.users.id`
 
 ## Custom filters
-You can add custom filters (written in the entity repository) by omitting the operand.
+You can add custom filters (written in the entity repository) by omitting the operator.
 
 `?filter=customKey=val`
 
@@ -89,18 +89,18 @@ These custom filters are already implemented for every entities:
 ## Main key characters
  - **.** : Create a join in a key
  - **!** : Separate filters when there are many
- - **=** : Separate the key and the rest (operand and value)
- - **:** : Separate operand and value
+ - **=** : Separate the key and the rest (operator and value)
+ - **:** : Separate operator and value
  - **,** : Separate values when there are many
 
-## Supported opperand
+## Supported operators
 
 ** To be noted ** : 
- - **btw** and **nbtw** operands must have two values
- -**in** and **nin** operands must have a list of values
- - **null** et **notNull** operands must have no value
+ - **btw** and **nbtw** operator must have two values
+ -**in** and **nin** operator must have a list of values
+ - **null** et **notNull** operator must have no value
 
-| **Operand**           | **Keyword** | **Description**                                          | **exemple**                      |
+| **Operator**           | **Keyword** | **Description**                                          | **exemple**                      |
 |-------------------------|-------------|----------------------------------------------------------|----------------------------------|
 | **EQUALS**              | eq          | Check if the key is equals to the value                  | `?filter=firstname=eq:paul`      |
 | **NOT EQUALS**          | neq         | Check if the key is not equals to the value           | `?filter=firstname=neq:fred`      |
@@ -135,10 +135,10 @@ The key can contain joins, separated by dots.
 ## Main keywords
  - **.** : Create a join in a key
  - **!** : Separate orders when there are many
- - **:** : Separate the key and the operand
+ - **:** : Separate the key and the operator
 
 ## Liste des opérateurs supportés
-| **Operand**  | **Keyword** | **Description**                    | **exemple**            |
+| **Operator**  | **Keyword** | **Description**                    | **exemple**            |
 |----------------|-------------|------------------------------------|------------------------|
 | **ASCENDANT**  | asc         | Sort ascending  | `?order=firstname:asc` |
 | **DESCENDANT** | desc        | Sort descending | `?order=firstname:desc` |
