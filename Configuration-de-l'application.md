@@ -79,3 +79,4 @@ private AppConfig appConfig;
 public void getProperty(){
 	return appConfig.getProperty();
 }
+```
