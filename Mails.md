@@ -3,7 +3,7 @@
 La plateforme envoie des mail automatiquement par le protocole SMTP. Un système de MailMessage permet de personnaliser les mails en fonction du client.
 
 **Classes importantes**: 
- - `MailType` : un type de mail à envoyer
+ - `MailType` : Un type de mail à envoyer
  - `MailMessage` : Stocke le message d'un MailType donné pour chaque locale, avec des paramètres à modifier
  - `MailService` : Gère les mails (configuration / construction / envoi)
 
