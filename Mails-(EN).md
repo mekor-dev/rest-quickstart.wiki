@@ -1,6 +1,6 @@
 # Introduction
 
-The platform send mail automatically by SMTP. The MailMessage system allow to customise the mail for a given recipient.
+The platform send mail by SMTP. The MailMessage system allow to customize the mail for a given recipient.
 
 **Important classes**: 
  - `MailType` : A type of mail to send
@@ -10,7 +10,7 @@ The platform send mail automatically by SMTP. The MailMessage system allow to cu
 # MailMessage
 
 For each type of mail to send, the `MailMessage` class defines a message for each locale
-For MailMessage, the `MailMessageHTML` table must be filled with HTML message of each locale
+For each MailMessage, the `MailMessageHTML` table must be filled with HTML message of each supported locale
 
 The message can contains parameters that will be replaced when building the mail. Parameters are surrounded by {}.
 **Exemple**: Hi {userName}, you account has been created !
