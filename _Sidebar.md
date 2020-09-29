@@ -6,4 +6,5 @@
 # EN
  - [DB Querying](https://github.com/mekor-dev/rest-quickstart/wiki/REST-DB-querying-system)
  - [Doc generation](https://github.com/mekor-dev/rest-quickstart/wiki/Documentation-generation)
+ - [Mails](https://github.com/mekor-dev/rest-quickstart/wiki/Mails-(EN))
 
