@@ -8,6 +8,16 @@ Je décris ici mes bonnes pratiques. Bien évidemment, ce sont les miennes, et n
 Le logger est configuré dans le fichier `/src/main/resources/lo4j.properties`.   
 Il est également possible de le configurer dans le `standalone.xml` de Wildfly et d'ignorer ce fichier afin d'avoir une configuration propre a l'environnement.
 
+Dans ce projet, pour chaque ligne de log, je renseigne : 
+ - Le timestamp
+ - Le texte "QuickstartLog" qui permet de repérer facilement nos log (et de les colorer avec grepConsole par exemple)
+ - Le LOG LEVEL
+ - Un ID de requête généré dans `RequestIDFilter`
+ - L'email du user qui a effectué la requête s'il s'est authentifié (récupéré dans `AccessTokenFilter`)
+ - Le message du log
+
+Je log également automatiquement chaque nouvelle requête entrante grâce à la classe `RequestLoggerFilter`
+
 # Utilisation
 ```java
 
