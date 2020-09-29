@@ -2,7 +2,7 @@
 
 Le projet utilise SL4J avaec l'implémentation par défaut de Wildfly (log4J)
 
-#Configuration
+# Configuration
 
 Le logger est configuré dans le fichier `/src/main/resources/lo4j.properties`. Il est également possible de le configurer dans le `standalone.xml` de Wildfly et d'ignorer ce fichier afin d'avoir une configuration propre a l'environnement.
 
