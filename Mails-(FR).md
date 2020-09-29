@@ -1,6 +1,6 @@
 # Introduction
 
-La plateforme envoie par le protocole SMTP. Un système de MailMessage permet de personnaliser les mails en fonction du client.
+La plateforme envoie par le protocole SMTP. Un système de MailMessage permet de personnaliser les mails en fonction du destinataire.
 
 **Classes importantes**: 
  - `MailType` : Un type de mail à envoyer
