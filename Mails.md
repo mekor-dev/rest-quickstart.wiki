@@ -14,4 +14,4 @@ Pour chaque message, la table `MailMessageHTML` doit être remplie avec un messa
 
 
 Le message peut contenir des paramètres qui seront remplacés lors de la construction du mail par la plateforme.Les paramètre sont entre accolades.  
-  exemple : Bonjour {userName}, votre compte a bien été créé !
+**Exemple** : Bonjour {userName}, votre compte a bien été créé !
