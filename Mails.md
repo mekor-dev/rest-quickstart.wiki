@@ -13,4 +13,5 @@ Pour chaque type de mail à envoyé. La classe `MailMessage` permet de définir 
 Pour chaque message, la table `MailMessageHTML` doit être remplie avec un message HTML pour chaque language supporté par la plateforme.
 
 
-Le message peut contenir des paramètres qui seront remplacés lors de la construction du mail par la plateforme.Les paramètre sont entre accolades. exemple : Bonjour {userName}, votre compte a bien été créé !
+Le message peut contenir des paramètres qui seront remplacés lors de la construction du mail par la plateforme.Les paramètre sont entre accolades.  
+  exemple : Bonjour {userName}, votre compte a bien été créé !
