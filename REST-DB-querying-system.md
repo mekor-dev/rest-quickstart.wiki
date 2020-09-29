@@ -137,7 +137,7 @@ The key can contain joins, separated by dots.
  - **!** : Separate orders when there are many
  - **:** : Separate the key and the operator
 
-## Liste des opérateurs supportés
+## Supported operators
 | **Operator**  | **Keyword** | **Description**                    | **exemple**            |
 |----------------|-------------|------------------------------------|------------------------|
 | **ASCENDANT**  | asc         | Sort ascending  | `?order=firstname:asc` |
