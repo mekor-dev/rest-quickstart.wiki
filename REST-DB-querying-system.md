@@ -114,7 +114,7 @@ These custom filters are already implemented for every entities:
 | **GREATER THAN EQUALS** | gte         | Check if the key is greater or equals to the value | `?filter=age=gte:18`              |
 | **NULL OR GREATER THAN EQUALS** | gte         | Check if the key is null or greater or equals to the value | `?filter=age=nullOrGte:18`              |
 | **IN**                  | in          | Check if the key is equals to one of the values          | `?filter=firstname=in:paul,fred`  |
-| **NOT IN**              | nin         | Check if the key is not equals to one of the values          | `?fitler=firstname=nin:paul,fred` |
+| **NOT IN**              | nin         | Check if the key is not equals any of the values          | `?fitler=firstname=nin:paul,fred` |
 | **BETWEEN**             | btw         | Check if the key is between the two values                 | `?filter=age=btw:10,18`           |
 | **NOT BETWEEN**         | nbtw        | Check if the key is not between the two values           | `?fitler=age=nbtw:10,18`          |
 | **NULL**                | null        | Check if the key is null                              | `?filter=address=null`            |
