@@ -92,18 +92,6 @@ log.error("exception", e); // GOOD
 log.error("exception while logging user {}", user, e); // GOOD
 ```
 
-# Paramétrage du logger
-
-Un nouveau fichier de log sera créé chaque jours en production.
-
-Le logger sera paramétré pour contenir les infos suivantes : 
- - Date et heure (sans précision en millisecondes)
- - Nom du serveur
- - Nom simple de la classe
- - ID de thread ou de requête
- - Message de l'utilisateur
- - Exception si elle existe
-
 # Ressources
 
 https://stackify.com/java-logging-best-practices/
