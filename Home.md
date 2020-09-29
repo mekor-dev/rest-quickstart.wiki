@@ -1,1 +1,1 @@
-Welcome to the rest-quickstart wiki!
+Check the right column !
