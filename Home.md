@@ -5,7 +5,7 @@ Hi and welcome on this wiki!
 On this page, I will describe my folders structure and some important classes. If you want information about the different systems in this project, check the right column !
 
 ## mekor/rest/quickstart/api
-This package contains all the class containing the endpoints of the application.
+This package contains all the class defining the endpoints of the application.
 
 It also contains some pretty useful utils classes:
  - `APIUtils`: contains some utility methods used in the API (return an error, create a response with pagination header...)
