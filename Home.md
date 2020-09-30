@@ -99,7 +99,7 @@ La classe `GenericRepository` contient le comportement par défaut des repositor
 Ce package contient la totalité des classes métiers
 
 ## /mekor/rest/quickstart/security
-Ce package contient le système d'authentification et de sécurité. Plus d'information [Ici](https://github.com/mekor-dev/rest-quickstart/wiki/Security)
+Ce package contient le système d'authentification et de sécurité. Plus d'information [Ici](https://github.com/mekor-dev/rest-quickstart/wiki/S%C3%A9curit%C3%A9)
 
 ## /mekor/rest/quickstart/utils
 Quelques classes utils:
