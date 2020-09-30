@@ -16,7 +16,7 @@ This package contains every configuration related classes. Here are some:
 This package contains all the class defining the endpoints of the application.
 
 It also contains some pretty useful utils classes:
- - `APIUtils`: contains some utility methods used in the API (return an error, create a response with pagination header...)
+ - `APIUtils`: contains some utility methods used in the API (return an error, create a response with pagination headers...)
  - `CurrentRequest`: Holds useful information fetched by RequestFilters (authenticated user, used locale...)
  - `APIError`: An object that encapsulate exceptions to parse them in a nice looking JSON.
 
