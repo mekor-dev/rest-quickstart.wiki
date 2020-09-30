@@ -33,7 +33,9 @@ There is also some utils or mother classes:
  - `/mekor/rest/quickstart/model/mappers/utils`: Used to ease the mappers writing.
 
 ## /mekor/rest/quickstart/repositories
-This package contains every repositories. They allow easy writing of DB management methods. I'm using the Deltaspike Data Module. [Here](https://deltaspike.apache.org/documentation/data.html) is the documentation.
+This package contains every repositories. They allow easy writing of DB management methods. I'm using the Deltaspike Data Module and QueryDSL.   
+- [Deltaspike Data Module](https://deltaspike.apache.org/documentation/data.html) is the documentation.
+- [QueryDSL](http://www.querydsl.com/static/querydsl/4.1.3/reference/html_single/)
 
 The `GenericRepository` class holds some default behavior for every repositories.
 
