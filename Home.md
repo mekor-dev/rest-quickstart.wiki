@@ -9,7 +9,7 @@ This package contains every configuration related classes. Here are some:
 
  - `AppConfig`: Holds environment dependent properties (see [Here](https://github.com/mekor-dev/rest-quickstart/wiki/Application-configuration) )
  - `RestAPI`: Configure the root URI of the API. General JAX-RS configuration is done in this class.
- - **exception handlers**: They handle exceptions and return a JSON `APIError` instead of the default html page.
+ - **exception handlers**: They handle exceptions and return a JSON `APIError` instead of the default HTML page.
  - **request filters**: They do some process before or after executing every endpoint method (getting locale, adding default headers...)
 
 ## mekor/rest/quickstart/api
