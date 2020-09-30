@@ -88,11 +88,10 @@ Les annotations suivantes sont déjà présentes, et pourront être utilisées d
  - @ControlAdmin : Accessible aux admins
  - @ControlAccessNotification : Vérifie si l'utilisateur authentifié a accès a la notification en pathparam
 
-Si aucune annotation n'est présente sur le endpoint. L'application renvoie une erreur 500 pour éviter tout oubli.   
 Le fonctionnement de ces annotations est détaillé dans les chapitres suivants.
 
 ## Sans paramètre
-Par défaut, l'application refuse l'accès à toutes les méthodes de l'API qui ne sont pas protégées.
+Par défaut, afin d'éviter les oublis, l'application renvoie une erreur 500 sur toutes les méthodes non protégées de l'API.
 Pour protéger une méthode, on peut l'annoter avec une annotation que l'on aura créé, et vérifier les droits dans `ApiControlFilter`.
 
 ```java
