@@ -31,7 +31,7 @@ La requête devra contenir un header `Authorization` contenant le couple usernam
       Basic ZnJlZC5hbGxlbkBtYWlsLmNvbTp0ZXN0UGFzc3dvcmQ=
 ```
 
-Il est recommandé, pour plus de sécurité, de chiffre ce header, surtout si vous n'êtes pas en HTTPS.
+Il est recommandé, pour plus de sécurité, d'encrypter ce header, surtout si vous n'êtes pas en HTTPS.
 
 ### Réponse
 Ce service renverra un objet contenant l'accessToken, le refreshToken et l'utilisateur qui a été authentifié.
