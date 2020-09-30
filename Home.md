@@ -1,7 +1,8 @@
 # Hello (EN)
 [Hello FR](#user-content-hello-fr)
 
-Hi and welcome on this wiki. On this page, I will describe my folders structure and some important classes. If you want information about the different systems in this project, check the right column !
+Hi and welcome on this wiki!   
+On this page, I will describe my folders structure and some important classes. If you want information about the different systems in this project, check the right column !
 
 ## mekor/rest/quickstart/api
 This package contains all the class containing the endpoints of the application.
