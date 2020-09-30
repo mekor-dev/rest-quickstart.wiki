@@ -52,7 +52,9 @@ Pour cela, il suffit d'ajouter son token dans le header `Authorization`, prefix�
 
 **ex** : `Authorization=Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJmcmVkLmFsbGVuQG1haWwuY29tIiwiaWF0IjoxNTQ4OTQ5OTQ1LCJleHAiOjE1NDg5NTE3NDV9.I_TzLTGqnp0S0JAccBR9xmjZvyRbcHPZ-01S_7-H-SA`
 
-En cas d'erreur, le code 400 (header mal formé) ou 401 (erreur d'authentification) sera renvoyé.   
+ - **400** : Header mal formé
+ - **401** : Erreur d'authentification
+
 Le processus de vérification est fait par la classe `AccessTokenFilter`
 
 Un nouvel accessToken est également retourné dans chaque réponse de l'API en header, si l'utilisateur est déjà authentifié, grâce à la classe `AccessTokenRefreshFilter`
