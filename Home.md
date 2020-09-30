@@ -1,1 +1,4 @@
-Check the right column !
+# Hello (EN)
+Hi and welcom on this wiki. On this page, I will 
+
+#Hello (FR)
