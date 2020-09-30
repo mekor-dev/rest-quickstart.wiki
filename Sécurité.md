@@ -176,9 +176,9 @@ public void filter(ContainerRequestContext requestContext) throws IOException {
 }
 ```
 
-Comme vous l'avez peut-être remarqué, la méthode magique, c'est findControlParamValue(). Elle va chercher le PathParam qui est également annoté avec ControlParam et le bon type de ControlParam. Si vous êtes curieux, la voici : 
+Comme vous l'avez sûrement remarqué, la méthode magique, c'est findControlParamValue(). Elle va chercher le PathParam qui est également annoté avec ControlParam et le bon type de ControlParam. Si vous êtes curieux, la voici : 
 
-
+```java
 private String findControlParamValue(ControlParams controlParam) {
 	try {
 		for (Parameter param : resourceInfo.getResourceMethod().getParameters()) {
@@ -197,3 +197,4 @@ private String findControlParamValue(ControlParams controlParam) {
 	log.error("Could not find pathParam value for controlParam {}", controlParam);
 	throw new AuthorizationException(500, "Error while authorizing access to the service");
 }
+```
