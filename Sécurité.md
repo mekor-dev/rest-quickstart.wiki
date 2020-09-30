@@ -170,7 +170,7 @@ On peut désormais récupérer notre ID de notification dans `APIControlFilter`
 ```java
 public void filter(ContainerRequestContext requestContext) throws IOException {
 	if (apiUtils.isAnnotationPresent(resourceInfo, ControlAccessNotification.class)) {
-		Long notifID = findControlParamValue(ControlParams.NOTIFICATION_ID, Long.class); // Récupération de l'ID de la notification
+		Long notifID = Long.parseLong(findControlParamValue(ControlParams.NOTIFICATION_ID)); // Récupération de l'ID de la notification
 		authorization.canAccessNotification(notifService.findByIDHandleNotFound(notifID, currentRequest.isAdmin()));
 	}
 }
@@ -178,25 +178,22 @@ public void filter(ContainerRequestContext requestContext) throws IOException {
 
 Comme vous l'avez peut-être remarqué, la méthode magique, c'est findControlParamValue(). Elle va chercher le PathParam qui est également annoté avec ControlParam et le bon type de ControlParam. Si vous êtes curieux, la voici : 
 
-```java
-private <T> T findControlParamValue(ControlParams controlParam, Class<T> type) {
+
+private String findControlParamValue(ControlParams controlParam) {
 	try {
-		if (type.isAssignableFrom(Long.class)) {
-			for (Parameter param : resourceInfo.getResourceMethod().getParameters()) {
-				ControlParam annotation = param.getAnnotation(ControlParam.class);
-				if (annotation != null) {
-					if (controlParam == annotation.value()) {
-						return type.cast(Long.parseLong(uriInfo.getPathParameters().getFirst(param.getAnnotation(PathParam.class).value())));
-					}
+		for (Parameter param : resourceInfo.getResourceMethod().getParameters()) {
+			ControlParam annotation = param.getAnnotation(ControlParam.class);
+			if (annotation != null) {
+				if (controlParam == annotation.value()) {
+					return uriInfo.getPathParameters().getFirst(param.getAnnotation(PathParam.class).value());
 				}
 			}
 		}
 	}
 	catch (Exception e) {
-		log.error("Could not find pathParam value for controlParam {} and type {}", controlParam, type, e);
+		log.error("Could not find pathParam value for controlParam {}", controlParam, e);
 		throw new AuthorizationException(500, "Error while authorizing access to the service");
 	}
-	log.error("Could not find pathParam value for controlParam {} and type {}", controlParam, type);
+	log.error("Could not find pathParam value for controlParam {}", controlParam);
 	throw new AuthorizationException(500, "Error while authorizing access to the service");
-	}
-``` 
+}
