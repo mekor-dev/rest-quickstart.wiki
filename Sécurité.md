@@ -121,7 +121,7 @@ public void filter(ContainerRequestContext requestContext) throws IOException {
 ```
 
 ## Avec paramètre
-Avec la méthode précédente, on ne peut pas ajouter de paramètre. Par exemple comment vérifier si l'utilisateur authentifié a le droit d'accéder à la notification demandée lors de l'appel /api/notifications/{id}
+Avec la méthode précédente, on ne peut pas ajouter de paramètre. Par exemple comment vérifier si l'utilisateur authentifié a le droit d'accéder à la notification demandée lors de l'appel `/api/notifications/{id}`
 
 Avec un peu d'astuce, (et malheureusement pas mal de bidouille) on peut récupérer l'ID de la notification passée en PathParam dans la classe `APIControlFilter`.
 
