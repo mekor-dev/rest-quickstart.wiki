@@ -123,7 +123,7 @@ public void filter(ContainerRequestContext requestContext) throws IOException {
 ## Avec paramètre
 Pour ajouter un paramètre, il suffit d'ajouter le nom du pathParam que l'on veut passer a l'APIControlFilter en tant que paramètre de l'annotation
 
-On crée d'abord notre annotation, contenant un ou plusieurs paramètres:
+On crée d'abord notre annotation, contenant un ou plusieurs paramètres :
 
 ```java
 //Création de l'annotation
@@ -136,7 +136,7 @@ public @interface ControlAccessNotification {
 }
 ```
 
-On décore ensuite la méthode à protéger, en pensant à bien ajouter le nom du pathparam
+On décore ensuite la méthode à protéger, en pensant à bien ajouter le nom du pathparam :
 
 ```java
 //Annotation de la méthode à protéger
@@ -148,7 +148,7 @@ public Response put(@PathParam("id") Long id) {
 }
 ```
 
-On peut désormais récupérer notre ID de notification dans `APIControlFilter`
+On peut désormais récupérer notre ID de notification dans `APIControlFilter` :
 
 ```java
 public void filter(ContainerRequestContext requestContext) throws IOException {
