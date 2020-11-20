@@ -119,80 +119,66 @@ public void filter(ContainerRequestContext requestContext) throws IOException {
 }
 ```
 
-## With parameter
-With the previous method, you cannot add a parameter. For exemple, you cannot check if the authenticated user can access a notification for the `/api/notifications/{id}` endpoint.
+## With parameters
+To add a parameter, we just need to add the name of the pathparam we want to use in the `APIControlFilter` as the annotation parameter.
 
-With a little trick, we can get the ID of the notification that we passed in the PathParam in the `ApiControlFilter` class.
-
-We start as in the previous chapter:
+First, we crate our annotation, with the one or many parameters:
 
 ```java
 //Annotation creation
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ ElementType.TYPE, ElementType.METHOD })
 public @interface ControlAccessNotification {
+
+   public String notifID();
+
 }
 ```
+
+Then, we decorate the method we want to protect and add the pathparam name:
 
 ```java
 //Annotation of the endpoint
 @GET
 @Path("/notifications/{id}")
-@ControlAccessNotification
+@ControlAccessNotification(notifID = "id")
 public Response put(@PathParam("id") Long id) {
 	//process
 }
 ```
 
-We must now create an entry in the `ControlParams` enum:
-
-```java
-//Adding the Controlparams type
-public enum ControlParams {
-	NOTIFICATION_ID;
-}
-```
-
-You can now annotate a parameter which is already annotated with @Pathparm, to indicate that this is also a ControlParam.
-
-```java
-@GET
-@Path("/notifications/{id}")
-@ControlAccessNotification
-public Response put(@ControlParam(ControlParams.NOTIFICATION_ID) @PathParam("id") Long id) {
-	//process
-}
-```
-
-Now we can get the ID of the notification in `ApiControlFilter`
+We can now get our notification ID in the `APIControlFilter`:
 
 ```java
 public void filter(ContainerRequestContext requestContext) throws IOException {
+	log.debug("Entering filter()");
+	// ControlAccessNotification
 	if (apiUtils.isAnnotationPresent(resourceInfo, ControlAccessNotification.class)) {
-		Long notifID = Long.parseLong(findControlParamValue(ControlParams.NOTIFICATION_ID)); // Récupération de l'ID de la notification
+		ControlAccessNotification annotation = apiUtils.getAnnotation(resourceInfo, ControlAccessNotification.class); // getting the annotation
+		Long notifID = Long.parseLong(findPathParamValue(annotation.notifID())); // getting the pathparam value
+		log.debug("ControlAccessNotification for notifID : {}", notifID);
 		authorization.canAccessNotification(notifService.findByIDHandleNotFound(notifID, currentRequest.isAdmin()));
 	}
+	// No annotation
+	else {
+		log.error("No control annotation found on the service method");
+		throw new AuthorizationException(500, "Error while authorizing access to the service");
+	}
+	log.debug("Leaving filter()");
 }
 ```
 
-The magic happens in the findControlParamValue method. Here it is:
+As you may have noticed, the magic method is `findPathParamValue()`. It finds the pathparam with the given name:
+
 ```java
-private String findControlParamValue(ControlParams controlParam) {
-	try {
-		for (Parameter param : resourceInfo.getResourceMethod().getParameters()) {
-			ControlParam annotation = param.getAnnotation(ControlParam.class);
-			if (annotation != null) {
-				if (controlParam == annotation.value()) {
-					return uriInfo.getPathParameters().getFirst(param.getAnnotation(PathParam.class).value());
-				}
-			}
+private String findPathParamValue(String pathparam) {
+	for (Entry<String, List<String>> param : uriInfo.getPathParameters().entrySet()) {
+		if (param.getKey().equals(pathparam)) {
+			return param.getValue().get(0);
 		}
 	}
-	catch (Exception e) {
-		log.error("Could not find pathParam value for controlParam {}", controlParam, e);
-		throw new AuthorizationException(500, "Error while authorizing access to the service");
-	}
-	log.error("Could not find pathParam value for controlParam {}", controlParam);
+
+	log.error("Could not find pathParam with given name for notifID param");
 	throw new AuthorizationException(500, "Error while authorizing access to the service");
 }
-``` 
+```
