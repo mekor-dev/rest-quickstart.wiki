@@ -121,7 +121,7 @@ public void filter(ContainerRequestContext requestContext) throws IOException {
 ```
 
 ## Avec paramètre
-Pour ajouter un paramètre, il suffit d'ajouter le nom du pathParam que l'on veut passer a l'APIControlFilter en tant que paramètre de l'annotation
+Pour ajouter un paramètre, il suffit d'ajouter le nom du pathParam que l'on veut passer a l'`APIControlFilter` en tant que paramètre de l'annotation
 
 On crée d'abord notre annotation, contenant un ou plusieurs paramètres :
 
@@ -169,7 +169,7 @@ public void filter(ContainerRequestContext requestContext) throws IOException {
 }
 ```
 
-Comme vous l'avez sûrement remarqué, la méthode magique, c'est findPathParamValue(). Elle va chercher le PathParam qui porte le nom demandé : 
+Comme vous l'avez sûrement remarqué, la méthode magique, c'est `findPathParamValue()`. Elle va chercher le PathParam qui porte le nom demandé : 
 
 ```java
 private String findPathParamValue(String pathparam) {
