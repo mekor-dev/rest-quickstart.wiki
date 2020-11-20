@@ -122,7 +122,7 @@ public void filter(ContainerRequestContext requestContext) throws IOException {
 ## With parameters
 To add a parameter, we just need to add the name of the pathparam we want to use in the `APIControlFilter` as the annotation parameter.
 
-First, we crate our annotation, with the one or many parameters:
+First, we crate our annotation, with one or many parameters:
 
 ```java
 //Annotation creation
